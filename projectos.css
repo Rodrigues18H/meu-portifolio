@@ -1,0 +1,108 @@
+.portfolio {
+  background-color: #1e232a;
+  padding: 90px 10%;
+  color: var(--text-white);
+}
+
+.portfolio .section-title {
+  margin-bottom: 65px;
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+.portfolio-box {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background-color: #14181d;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.portfolio-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+/* Efeito zoom suave na imagem ao passar o rato */
+.portfolio-box:hover img {
+  transform: scale(1.08);
+}
+
+/* Camada ciano que aparece no hover (igual ao 1.º cartão da imagem) */
+.portfolio-layer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 229, 255, 0.92) 0%,
+    rgba(0, 229, 255, 0.65) 55%,
+    rgba(20, 24, 29, 0.85) 100%
+  );
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.portfolio-box:hover .portfolio-layer {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.portfolio-layer h4 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 14px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.portfolio-layer a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  color: var(--cyan-primary);
+  font-size: 1.45rem;
+  text-decoration: none;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.portfolio-layer a:hover {
+  transform: scale(1.15);
+  color: #ffffff;
+}
+
+/* Responsividade */
+@media (max-width: 900px) {
+  .portfolio-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .portfolio {
+    padding: 70px 6%;
+  }
+
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+}

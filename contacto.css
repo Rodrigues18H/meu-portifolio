@@ -1,0 +1,188 @@
+.contact {
+  background-color: #2b323c;
+  padding: 90px 10%;
+  color: var(--text-white);
+}
+
+.contact .section-title {
+  margin-bottom: 65px;
+}
+
+.contact-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 80px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Coluna da Esquerda */
+.contact-info {
+  flex: 1;
+  max-width: 440px;
+}
+
+.contact-info .logo {
+  margin-bottom: 24px;
+}
+
+.contact-desc {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: #cfd8dc;
+  margin-bottom: 40px;
+}
+
+/* Ícones de Contato */
+.contact-links {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.contact-links a {
+  color: #cfd8dc;
+  font-size: 1.35rem;
+  text-decoration: none;
+  transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.contact-links a:hover {
+  color: var(--cyan-primary);
+  transform: translateY(-3px);
+}
+
+/* Coluna da Direita (Formulário) */
+.contact-form {
+  flex: 1.2;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+/* Campos de entrada flutuantes (Floating Labels) */
+.input-group {
+  position: relative;
+  width: 100%;
+}
+
+.input-group input,
+.input-group textarea {
+  width: 100%;
+  padding: 16px;
+  background-color: #1e242c;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--text-white);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.input-group textarea {
+  resize: none;
+}
+
+.input-group label {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  color: #90a4ae;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  pointer-events: none;
+}
+
+/* Quando focado ou quando o campo não estiver vazio, o label "sobe" */
+.input-group input:focus ~ label,
+.input-group input:not(:placeholder-shown) ~ label,
+.input-group textarea:focus ~ label,
+.input-group textarea:not(:placeholder-shown) ~ label {
+  top: -8px;
+  left: 10px;
+  font-size: 0.72rem;
+  background-color: #2b323c;
+  padding: 0 6px;
+  color: var(--cyan-primary);
+  border-radius: 4px;
+}
+
+.input-group input:focus,
+.input-group textarea:focus {
+  border-color: var(--cyan-primary);
+  background-color: #1a2027;
+}
+
+/* Botão de Envio (Submit) */
+.submit-btn {
+  width: 100%;
+  padding: 16px;
+  background-color: #1e242c;
+  color: #cfd8dc;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.submit-btn:hover {
+  background-color: var(--cyan-primary);
+  color: #102027;
+  border-color: var(--cyan-primary);
+  box-shadow: 0 6px 18px rgba(0, 229, 255, 0.25);
+  transform: translateY(-2px);
+}
+
+/* Responsividade */
+@media (max-width: 900px) {
+  .contact-container {
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  .contact-info {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .contact-info .logo,
+  .contact-links {
+    justify-content: center;
+  }
+
+  .contact-links {
+    gap: 32px;
+  }
+}
+
+@media (max-width: 500px) {
+  .contact {
+    padding: 70px 6%;
+  }
+
+  .form-row-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.form-status {
+  font-size: 0.88rem;
+  min-height: 20px;
+}
+
+.form-status.success {
+  color: var(--cyan-primary);
+}
+
+.form-status.error {
+  color: #ff6b6b;
+}
