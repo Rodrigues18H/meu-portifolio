@@ -90,6 +90,34 @@
   color: #ffffff;
 }
 
+.portfolio-more {
+  width: fit-content;
+  max-width: 100%;
+  margin: 44px auto 0;
+  padding: 14px 24px;
+  border: 1px solid rgba(0, 229, 255, 0.4);
+  border-radius: 10px;
+  background-color: rgba(32, 43, 48, 0.65);
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.portfolio-more a {
+  margin-left: 4px;
+  color: var(--cyan-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color 0.2s ease;
+}
+
+.portfolio-more a:hover {
+  color: var(--text-white);
+}
+
 /* Responsividade */
 @media (max-width: 900px) {
   .portfolio-grid {
@@ -104,5 +132,10 @@
 
   .portfolio-grid {
     grid-template-columns: 1fr;
+  }
+
+  .portfolio-more {
+    padding: 12px 16px;
+    font-size: 0.9rem;
   }
 }
